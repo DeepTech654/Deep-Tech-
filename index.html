@@ -17,11 +17,12 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 .light{background:#f2f2f2!important;color:#000!important}.light .card{background:#fff!important;color:#000!important}
 .light input,.light select,.light textarea{background:#fff!important;color:#000!important}
 .badge{background:#00d4ff;color:#000;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.paybox{background:#00c853;color:#000;border-radius:14px;padding:12px;font-weight:800;text-align:center;margin:10px 0}
 </style>
 </head>
 <body>
 <header>
-<b>DEEP TECH 🚀 <span class="badge">v7 REAL</span></b>
+<b>DEEP TECH 🚀 <span class="badge">v8 REAL</span></b>
 <span id="topUser">Not logged in</span>
 <span>🪙 <b id="coinTop">0</b> • 🔥 <b id="xpTop">0</b> XP • Lv <b id="lvTop">1</b></span>
 <button class="dark" onclick="show('home')">Home</button><button class="dark" onclick="show('training')">Training</button>
@@ -31,6 +32,8 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 <button class="btn" onclick="show('auth')">Login</button>
 </header>
 
+<div class="paybox">💳 PALMPAY: 9122857147 - BARNABAS PAUL • Send Proof on WhatsApp after payment</div>
+
 <div id="home" class="card">
 <h2>Deep Tech - All In One</h2><p>0.9 Coin / Hour • Referral = 3 DT Coin • Certificate after 100% + 70%</p>
 <div class="card"><h3>🪙 Learning Timer - REAL Supabase Save</h3>
@@ -39,7 +42,9 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 <button class="dark" onclick="learnLater()">🎓 Learn Now Pay After Job ₦0</button>
 </div>
 <div class="grid" id="courseGrid"></div>
-<div class="card"><h3>💳 Pay - PalmPay / OPay / Paystack</h3><p>PalmPay: <b>9122857147 - Barnabas Paul</b> • USDT: 0xDeepTech</p>
+<div class="card"><h3>💳 Pay - PalmPay / OPay / Paystack</h3>
+<p style="background:#00c853;color:#000;padding:10px;border-radius:12px;font-weight:800">PALMPAY: 9122857147<br>BARNABAS PAUL<br>OPay: Same Number 9122857147</p>
+<p>USDT: 0xDeepTech</p>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="dark" onclick="openWhatsAppGeneral()">💬 WhatsApp</button><button class="dark" onclick="copyRefer()">Copy Referral</button></div>
 <p>Referral Link: deeptech.ng/r/USER123 • You get 3 DT Coin per friend</p></div>
 <div class="card"><h3>🏆 Wins Wall</h3><p>🎉 Chiamaka got job ₦350k! • Hackathon Sat ₦100k • Lagos Meetup Sat</p></div>
@@ -53,6 +58,10 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 <label><input type="checkbox" id="agree" style="width:auto"> I Agree to Rules: Pay before learning, No cheating, No fake payment</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="signup()">Create Account +2 Coins</button><button class="dark" onclick="login()">Login</button><button class="dark" onclick="forgot()">Forgot Password</button><button class="dark" onclick="logout()">Logout</button></div>
 <p id="authMsg"></p><p>Referral Code: <input id="refCode" placeholder="e.g USER123 - Get 3 DT Coin"></p>
+<h3>🔑 Change Password (Logged In)</h3>
+<input id="newPassAuth" type="password" placeholder="New Password">
+<button class="dark" onclick="changeAdminPass()">Change My Password</button>
+<p id="passMsgAuth"></p>
 </div>
 
 <div id="training" class="card hidden">
@@ -75,7 +84,9 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 <div class="card">25+2 Free ₦25k <button class="btn" onclick="buyCoinsPaystack(27,25000)">Paystack Buy</button></div>
 <div class="card">Pay Small Small <button class="btn" onclick="buyCoinsPaystack(10,10000)">₦10k Now</button></div>
 </div>
-<h3>Manual - PalmPay / OPay</h3><p>Send to 9122857147 Barnabas Paul, then tap:</p><button class="btn" onclick="openWhatsAppGeneral()">💬 I Paid - Send Proof on WhatsApp</button>
+<h3>Manual - PalmPay / OPay</h3>
+<div class="paybox">PALMPAY: 9122857147<br>BARNABAS PAUL<br>OPay: 9122857147 - Barnabas Paul</div>
+<p>Send to PalmPay above, then tap:</p><button class="btn" onclick="openWhatsAppGeneral()">💬 I Paid - Send Proof on WhatsApp</button>
 <h3>History</h3><div id="history"></div>
 </div>
 
@@ -85,8 +96,9 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 <select id="bkCourse"><option value="Data Analysis|50000">Data Analysis - ₦50,000</option><option value="Data Science|80000">Data Science - ₦80,000</option><option value="Machine Learning|100000">Machine Learning - ₦100,000</option></select>
 <input id="bkDate" type="date"><input id="bkTime" type="time">
 <button class="btn" onclick="bookPaystack()">💳 Pay with Paystack</button>
-<button class="dark" onclick="bookManual()">✅ I Paid via PalmPay/OPay</button>
+<button class="dark" onclick="bookManual()">✅ I Paid via PalmPay/OPay - 9122857147 Barnabas Paul</button>
 <p id="bookMsg"></p><div id="bookingList"></div>
+<div class="paybox">PALMPAY: 9122857147 - BARNABAS PAUL</div>
 </div>
 
 <div id="model" class="card hidden">
@@ -103,10 +115,15 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;bo
 </div>
 
 <div id="admin" class="card hidden">
-<h2>🔐 Admin Dashboard</h2>
+<h2>🔐 Admin Dashboard - deeptech654@gmail.com</h2>
 <p>Users: <b id="statUsers">0</b> • Bookings: <b id="statBookings">0</b> • Revenue: ₦<b id="statRev">0</b></p>
+<p style="background:#00c853;color:#000;padding:10px;border-radius:12px;font-weight:800">PALMPAY RECEIVING: 9122857147 - BARNABAS PAUL</p>
 <input id="couponCode" placeholder="Coupon e.g DEEP50"><button class="dark" onclick="createCoupon()">Create Coupon</button><p id="couponMsg"></p>
 <input id="broadcastMsg" placeholder="Broadcast to all users"><button class="dark" onclick="broadcast()">Send Broadcast</button>
+<h3>🔑 Change Admin Password</h3>
+<input id="newPass" type="password" placeholder="New Password - 6+ characters">
+<button class="btn" onclick="changeAdminPass()">Change My Password</button>
+<p id="passMsg"></p>
 <h3>Approve / Reject Bookings</h3><div id="adminBookings"></div>
 </div>
 
@@ -116,7 +133,9 @@ const SUPABASE_URL='https://reuiuakzrjvtqrjjkqmg.supabase.co';
 const SUPABASE_KEY='sb_publishable_5_d3jXc10-1LvImHXD9wWw__k3SUX3y';
 const PAYSTACK_KEY='PASTE_YOUR_PAYSTACK_PUBLIC_KEY';
 const WHATSAPP_NUMBER='2349122857147';
-const ADMIN_EMAIL='deeptech@gmail.com';
+const ADMIN_EMAIL='deeptech654@gmail.com';
+const PALMPAY_NUMBER='9122857147';
+const PALMPAY_NAME='Barnabas Paul';
 // ===================================
 let supabaseClient=null;
 try{ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ console.log('Supabase error',e); }
@@ -124,7 +143,7 @@ let currentUser=null, profile=null, bookings=[], projects=[], coupons={DEEPTECH5
 let learnSec=0, learnInt=null, learning=false, charged=0, coinBal=0, xpVal=0;
 function show(id){['home','auth','training','wallet','booking','model','projects','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function toggleTheme(){document.body.classList.toggle('light');}
-function openWhatsAppGeneral(){window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech!'),'_blank');}
+function openWhatsAppGeneral(){window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I paid to PalmPay 9122857147 Barnabas Paul. Here is my proof.'),'_blank');}
 function copyRefer(){navigator.clipboard.writeText('https://deeptech.ng/r/USER123');alert('Referral copied! 3 DT Coin per friend');}
 async function checkUser(){
   if(!supabaseClient) return;
@@ -151,6 +170,21 @@ async function login(){
 }
 async function forgot(){ const {error}=await supabaseClient.auth.resetPasswordForEmail(document.getElementById('suEmail').value); alert(error?error.message:'Reset link sent to email'); }
 async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
+async function changeAdminPass(){
+  let np = document.getElementById('newPass')?.value || document.getElementById('newPassAuth')?.value;
+  // If both exist, prefer the one that is visible / filled
+  if(document.getElementById('newPass') && document.getElementById('newPass').value) np = document.getElementById('newPass').value;
+  if(document.getElementById('newPassAuth') && document.getElementById('newPassAuth').value) np = document.getElementById('newPassAuth').value;
+  if(!np || np.length < 6) return alert('Password must be 6+ characters');
+  if(!currentUser) return alert('Login first as deeptech654@gmail.com');
+  const {error} = await supabaseClient.auth.updateUser({password: np});
+  if(error) return alert(error.message);
+  if(document.getElementById('passMsg')) document.getElementById('passMsg').innerText = '✅ Password changed! Use new password next login.';
+  if(document.getElementById('passMsgAuth')) document.getElementById('passMsgAuth').innerText = '✅ Password changed!';
+  if(document.getElementById('newPass')) document.getElementById('newPass').value='';
+  if(document.getElementById('newPassAuth')) document.getElementById('newPassAuth').value='';
+  alert('✅ Password Changed Successfully');
+}
 async function saveProfile(){
   if(!currentUser||!profile) return;
   await supabaseClient.from('profiles').update({coins:coinBal,xp:xpVal,progress:profile.progress}).eq('id',currentUser.id);
@@ -196,7 +230,7 @@ function joinLive(){alert('Joining Live: https://meet.google.com/deep-tech-live'
 function askRobot(){let q=document.getElementById('robotInput').value; document.getElementById('robotBox').innerText='Barnabas AI: For "'+q+'", start with basics. You have '+coinBal.toFixed(1)+' coins = '+(coinBal/0.9).toFixed(1)+' hours left. Keep going!';}
 function buyCoinsPaystack(coins,amount){
   if(!currentUser) return alert('Login first');
-  if(!PAYSTACK_KEY||PAYSTACK_KEY.includes('PASTE')) return alert('Add your Paystack Public Key at top to charge real money. For test, use Learn Now Pay Later.');
+  if(!PAYSTACK_KEY||PAYSTACK_KEY.includes('PASTE')) return alert('Add your Paystack Public Key at top to charge real money. Or pay to PalmPay 9122857147 Barnabas Paul');
   let h=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser.email,amount:amount*100,currency:'NGN',callback:async function(res){coinBal+=coins; await saveProfile(); updateUI(); alert('✅ +'+coins+' Coins! Ref '+res.reference);}}); h.openIframe();
 }
 async function bookPaystack(){
@@ -210,8 +244,8 @@ async function bookPaystack(){
 async function bookManual(){
   if(!currentUser) return alert('Login first');
   let parts=document.getElementById('bkCourse').value.split('|');
-  await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:parts[0],booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:parseInt(parts[1]),payment_status:'pending_manual PalmPay/OPay',status:'pending'});
-  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I PAID\nName: '+(profile?profile.full_name:'')+'\nCourse: '+parts[0]+'\nAmount: ₦'+parts[1]),'_blank'); loadBookings();
+  await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:parts[0],booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:parseInt(parts[1]),payment_status:'pending_manual PalmPay 9122857147 Barnabas Paul',status:'pending'});
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I PAID to PalmPay 9122857147 Barnabas Paul\nName: '+(profile?profile.full_name:'')+'\nCourse: '+parts[0]+'\nAmount: ₦'+parts[1]),'_blank'); loadBookings();
 }
 async function approveBooking(id){await supabaseClient.from('bookings').update({status:'approved'}).eq('id',id); alert('Approved!'); loadBookings();}
 async function rejectBooking(id){await supabaseClient.from('bookings').update({status:'rejected'}).eq('id',id); loadBookings();}
