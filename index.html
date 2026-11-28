@@ -1,268 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Deep Tech</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#050a1a;color:#fff}
-header{position:sticky;top:0;background:#0a1230;padding:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:20}
-button{border:0;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}
-.btn{background:#00d4ff;color:#000}.dark{background:#1a2450;color:#fff;border:1px solid #2a3a70}
-.card{background:#0e183e;border:1px solid #22306a;border-radius:16px;padding:14px;margin:10px}
-input,select,textarea{width:100%;padding:11px;margin:5px 0;border-radius:12px;border:1px solid #22306a;background:#070e2b;color:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Arial;background:#020617;color:#fff;padding-bottom:80px}
+.phone{max-width:480px;margin:0 auto;background:#050a1a;min-height:100vh;box-shadow:0 0 30px #000;position:relative}
+.topbar{position:sticky;top:0;background:#0a1230;padding:12px;display:flex;align-items:center;gap:8px;z-index:50;border-bottom:1px solid #22306a}
+.topbar b{flex:1;font-size:16px}.backBtn{background:#1a2450;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+button{border:0;border-radius:999px;padding:11px 14px;font-weight:700;cursor:pointer}
+.btn{background:#00d4ff;color:#000}.dark{background:#1a2450;color:#fff;border:1px solid #2a3a70}.gold{background:#FFD700;color:#000}.green{background:#00c853;color:#000}
+.card{background:#0e183e;border:1px solid #22306a;border-radius:18px;padding:14px;margin:10px}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #22306a;background:#070e2b;color:#fff;font-size:15px}
 .hidden{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .progress{height:12px;background:#1a2450;border-radius:999px;overflow:hidden}.progress div{height:100%;background:#00d4ff}
-.light{background:#f2f2f2!important;color:#000!important}.light .card{background:#fff!important;color:#000!important}
-.light input,.light select,.light textarea{background:#fff!important;color:#000!important}
+.light{background:#f2f2f2!important;color:#000!important}.light .phone{background:#f2f2f2!important}.light .card{background:#fff!important;color:#000!important}.light input,.light select,.light textarea{background:#fff!important;color:#000!important}.light .topbar{background:#fff!important;color:#000!important}
 .badge{background:#00d4ff;color:#000;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
-.paybox{background:#00c853;color:#000;border-radius:14px;padding:12px;font-weight:800;text-align:center;margin:10px 0}
+.paybox{background:#00c853;color:#000;border-radius:14px;padding:12px;font-weight:800;text-align:center;margin:10px}
+.notif{background:#FF9800;color:#000;padding:10px;border-radius:12px;margin:10px;font-weight:700}
+.cert{background:#fff;color:#000;padding:20px;border:4px solid #FFD700;border-radius:16px;text-align:center}
+.wheel{width:130px;height:130px;border-radius:50%;background:conic-gradient(#FFD700 0 60deg,#00d4ff 60deg 120deg,#FF5722 120deg 180deg,#00c853 180deg 240deg,#9C27B0 240deg 300deg,#2196F3 300deg 360deg);display:flex;align-items:center;justify-content:center;margin:10px auto;font-weight:900;color:#000;border:5px solid #fff}
+.chatbox{height:160px;overflow-y:auto;background:#070e2b;border-radius:12px;padding:10px}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a1230;border-top:1px solid #22306a;display:flex;justify-content:space-around;padding:8px 0 14px;z-index:100}
+.bottomnav button{background:transparent;color:#aaa;font-size:11px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}.bottomnav button.active{color:#00d4ff}.bottomnav span{font-size:22px}
+.mediaBox img,.mediaBox video{width:100%;border-radius:12px;margin:6px 0}
+.settingRow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #22306a}
 </style>
 </head>
 <body>
-<header>
-<b>DEEP TECH 🚀 <span class="badge">v8 REAL</span></b>
-<span id="topUser">Not logged in</span>
-<span>🪙 <b id="coinTop">0</b> • 🔥 <b id="xpTop">0</b> XP • Lv <b id="lvTop">1</b></span>
-<button class="dark" onclick="show('home')">Home</button><button class="dark" onclick="show('training')">Training</button>
-<button class="dark" onclick="show('wallet')">Wallet</button><button class="dark" onclick="show('booking')">Booking</button>
-<button class="dark" onclick="show('model')">Model</button><button class="dark" onclick="show('projects')">Projects</button>
-<button class="dark" onclick="show('admin')">Admin</button><button class="dark" onclick="toggleTheme()">🌙 Theme</button>
-<button class="btn" onclick="show('auth')">Login</button>
-</header>
+<div class="phone">
 
-<div class="paybox">💳 PALMPAY: 9122857147 - BARNABAS PAUL • Send Proof on WhatsApp after payment</div>
-
-<div id="home" class="card">
-<h2>Deep Tech - All In One</h2><p>0.9 Coin / Hour • Referral = 3 DT Coin • Certificate after 100% + 70%</p>
-<div class="card"><h3>🪙 Learning Timer - REAL Supabase Save</h3>
-<p>Coins: <b id="coinHome">0</b> • Time: <b id="timer">00:00:00</b> • Charged: <b id="charged">0.00</b> • Status: <b id="learnStatus">⏸️ Paused</b></p>
-<button class="btn" onclick="startLearning()">▶️ Start 0.9/hr</button><button class="dark" onclick="pauseLearning()">⏸️ Pause</button>
-<button class="dark" onclick="learnLater()">🎓 Learn Now Pay After Job ₦0</button>
-</div>
-<div class="grid" id="courseGrid"></div>
-<div class="card"><h3>💳 Pay - PalmPay / OPay / Paystack</h3>
-<p style="background:#00c853;color:#000;padding:10px;border-radius:12px;font-weight:800">PALMPAY: 9122857147<br>BARNABAS PAUL<br>OPay: Same Number 9122857147</p>
-<p>USDT: 0xDeepTech</p>
-<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="dark" onclick="openWhatsAppGeneral()">💬 WhatsApp</button><button class="dark" onclick="copyRefer()">Copy Referral</button></div>
-<p>Referral Link: deeptech.ng/r/USER123 • You get 3 DT Coin per friend</p></div>
-<div class="card"><h3>🏆 Wins Wall</h3><p>🎉 Chiamaka got job ₦350k! • Hackathon Sat ₦100k • Lagos Meetup Sat</p></div>
-<div class="card"><h3>🤖 AI Teacher</h3><p id="robotBox">Hi! I explain everything. Ask me anything.</p><div style="display:flex;gap:6px"><input id="robotInput" placeholder="Ask AI Teacher..."><button class="btn" onclick="askRobot()">Ask</button></div></div>
+<!-- TOP BAR WITH BACK BUTTON -->
+<div class="topbar">
+<button class="backBtn" onclick="goBack()">←</button>
+<b>DEEP TECH <span class="badge">v12 APP</span></b>
+<span style="font-size:12px">🪙 <b id="coinTop">0</b> • 🔥 <b id="xpTop">0</b></span>
+<button class="backBtn" style="font-size:16px" onclick="show('settings')">⚙️</button>
 </div>
 
-<div id="auth" class="card hidden">
-<h2>Signup / Login - Supabase Auth</h2>
-<input id="suName" placeholder="Full Names"><input id="suEmail" placeholder="Email"><input id="suPass" type="password" placeholder="Password">
-<select id="suCountry"><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>USA</option><option>UK</option><option>Other</option></select>
-<label><input type="checkbox" id="agree" style="width:auto"> I Agree to Rules: Pay before learning, No cheating, No fake payment</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="signup()">Create Account +2 Coins</button><button class="dark" onclick="login()">Login</button><button class="dark" onclick="forgot()">Forgot Password</button><button class="dark" onclick="logout()">Logout</button></div>
-<p id="authMsg"></p><p>Referral Code: <input id="refCode" placeholder="e.g USER123 - Get 3 DT Coin"></p>
-<h3>🔑 Change Password (Logged In)</h3>
-<input id="newPassAuth" type="password" placeholder="New Password">
-<button class="dark" onclick="changeAdminPass()">Change My Password</button>
-<p id="passMsgAuth"></p>
-</div>
+<div class="paybox">💳 PALMPAY: 9122857147 - BARNABAS PAUL</div>
+<div id="notifBar" class="notif hidden">📢 <span id="notifText"></span></div>
+<div style="padding:0 10px;font-size:13px" id="topUser">Not logged in • <span id="historyCount">0 activities</span></div>
 
-<div id="training" class="card hidden">
-<h2>Training</h2>
-<select id="trCourse"><option>Data Analysis</option><option>Data Science</option><option>Machine Learning</option><option>Analytics Engineering</option><option>Web Development</option></select>
-<button class="btn" onclick="enroll()">Enroll</button><p id="enrollMsg"></p>
-<h3>Progress: <span id="progText">0%</span></h3><div class="progress"><div id="progBar" style="width:0%"></div></div>
-<button class="dark" onclick="completeLesson()">✅ Complete Lesson +20%</button>
-<h3>Quiz - What is Python?</h3><select id="quizAns"><option>A language for Data</option><option>A snake only</option></select>
-<button class="dark" onclick="doQuiz()">Submit Quiz +10 XP</button><p id="quizMsg"></p>
-<button class="btn" onclick="getCert()">🎓 Download Certificate</button>
-<h3>📹 Live Class</h3><p>Today 6pm Batch A <button class="dark" onclick="joinLive()">Join Live</button> <button class="dark" onclick="markAttendance()">Mark Attendance +20 XP</button></p><p id="attMsg"></p>
-</div>
-
-<div id="wallet" class="card hidden">
-<h2>🪙 Wallet</h2><h1><span id="coinWallet">0</span> Coins • <span id="dtkWallet">0</span> DTK</h1>
+<!-- SCREEN 1: HOME -->
+<div id="home">
+<div class="card"><h2>👋 Welcome to Deep Tech</h2><p>Learn • Earn • Get Job • Certificate</p>
+<p>🔍 <input id="searchInput" placeholder="Search courses, jobs..." oninput="searchCourses()"></p><div id="searchResults"></div></div>
 <div class="grid">
-<div class="card">5 Coins ₦5k <button class="btn" onclick="buyCoinsPaystack(5,5000)">Paystack Buy</button></div>
-<div class="card">10 Coins ₦10k <button class="btn" onclick="buyCoinsPaystack(10,10000)">Paystack Buy</button></div>
-<div class="card">25+2 Free ₦25k <button class="btn" onclick="buyCoinsPaystack(27,25000)">Paystack Buy</button></div>
-<div class="card">Pay Small Small <button class="btn" onclick="buyCoinsPaystack(10,10000)">₦10k Now</button></div>
+<div class="card"><h3>🎁 Daily Bonus</h3><p>Streak <b id="streakHome">0</b> 🔥 • <span id="dailyStatus">Not claimed</span></p><button class="gold" onclick="claimDaily()">Claim +1 Coin</button></div>
+<div class="card"><h3>🎡 Spin Wheel</h3><div class="wheel">SPIN!</div><button class="btn" onclick="spinWheel()">Spin</button><p id="spinResult"></p></div>
 </div>
-<h3>Manual - PalmPay / OPay</h3>
-<div class="paybox">PALMPAY: 9122857147<br>BARNABAS PAUL<br>OPay: 9122857147 - Barnabas Paul</div>
-<p>Send to PalmPay above, then tap:</p><button class="btn" onclick="openWhatsAppGeneral()">💬 I Paid - Send Proof on WhatsApp</button>
-<h3>History</h3><div id="history"></div>
-</div>
-
-<div id="booking" class="card hidden">
-<h2>Booking</h2>
-<input id="bkName" placeholder="Your Name">
-<select id="bkCourse"><option value="Data Analysis|50000">Data Analysis - ₦50,000</option><option value="Data Science|80000">Data Science - ₦80,000</option><option value="Machine Learning|100000">Machine Learning - ₦100,000</option></select>
-<input id="bkDate" type="date"><input id="bkTime" type="time">
-<button class="btn" onclick="bookPaystack()">💳 Pay with Paystack</button>
-<button class="dark" onclick="bookManual()">✅ I Paid via PalmPay/OPay - 9122857147 Barnabas Paul</button>
-<p id="bookMsg"></p><div id="bookingList"></div>
-<div class="paybox">PALMPAY: 9122857147 - BARNABAS PAUL</div>
+<div class="card"><h3>🏅 Badges</h3><div id="badgeList"></div></div>
+<div class="card"><h3>🪙 Learning Timer</h3><p>Coins: <b id="coinHome">0</b> • Time: <b id="timer">00:00:00</b> • <span id="learnStatus">⏸️ Paused</span></p><button class="btn" onclick="startLearning()">▶️ Start 0.9/hr</button><button class="dark" onclick="pauseLearning()">⏸️ Pause</button><button class="dark" onclick="learnLater()">🎓 Learn Now Pay Later</button></div>
+<div class="card"><h3>👥 Referral</h3><p>Link: <b id="myRefLink"></b></p><p>Friends: <b id="myRefCount2">0</b> • Earned: <b id="myRefEarned">0</b></p><button class="gold" onclick="copyRefer()">Copy Link</button> <button class="dark" onclick="shareWhatsAppRefer()">WhatsApp Share</button></div>
+<div class="grid" id="courseGrid"></div>
+<div class="card"><h3>📚 Admin Media - New Lessons</h3><div id="mediaHome"></div><button class="dark" onclick="show('admin')">See All Media →</button></div>
+<div class="card"><h3>🤖 AI Teacher</h3><p id="robotBox">Hi! Ask me anything...</p><div style="display:flex;gap:6px"><input id="robotInput" placeholder="Ask AI..."><button class="btn" onclick="askRobot()">Ask</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="dark" onclick="quickAsk('What is Python?')">Python?</button><button class="dark" onclick="quickAsk('What is SQL?')">SQL?</button><button class="gold" onclick="startInterview()">🎤 Interview Prep</button></div><p id="interviewBox"></p></div>
+<div class="card"><h3>📅 Streak</h3><div id="streakCal"></div></div>
 </div>
 
-<div id="model" class="card hidden">
-<h2>Model Playground - Upload CSV (REAL)</h2>
-<input type="file" id="csvFile" accept=".csv"><button class="btn" onclick="runModel()">Run Model</button>
-<p id="modelOut">Upload CSV with numbers to see real chart</p>
-<canvas id="chart" width="300" height="140" style="background:#fff;width:100%;border-radius:12px"></canvas>
+<!-- SCREEN 2: TRAINING -->
+<div id="training" class="hidden">
+<div class="card"><h2>📚 Training</h2><select id="trCourse" onchange="loadVideo()"><option>Data Analysis</option><option>Data Science</option><option>Machine Learning</option><option>Analytics Engineering</option><option>Web Development</option></select><button class="btn" onclick="enroll()">Enroll</button><p id="enrollMsg"></p>
+<div class="card"><h3>📹 Course Video</h3><div id="videoBox"></div></div>
+<h3>Progress: <span id="progText">0%</span></h3><div class="progress"><div id="progBar" style="width:0%"></div></div><button class="dark" onclick="completeLesson()">✅ Complete Lesson +20%</button>
+<h3>📝 Assignment</h3><p id="assignText">Assignment: Analyze 100 sales rows, find top product.</p><input type="file" id="assignFile"><button class="btn" onclick="submitAssignment()">📤 Submit Assignment</button><p id="assignMsg"></p>
+<h3>📝 Exam - Need 70%</h3><p id="examBox"></p><button class="btn" onclick="submitExam()">Submit Exam</button><p id="examMsg"></p>
+<div id="certArea" class="hidden"><div id="certDiv" class="cert"><h1>🏆 CERTIFICATE</h1><h2>DEEP TECH</h2><p>This certifies</p><h2 id="certName">Student</h2><p>Completed <b id="certCourse">Data Analysis</b></p><p>Score: <b id="certScore">100%</b> • <span id="certDate"></span></p><p>Director: Barnabas Paul</p></div><button class="gold" onclick="downloadCert()">📄 Download PDF</button></div>
+</div>
+<div class="card"><h3>🎧 Admin Audio Lessons</h3><div id="audioList"></div></div>
+<div class="card"><h3>📁 Admin Files</h3><div id="fileList"></div></div>
 </div>
 
-<div id="projects" class="card hidden">
-<h2>My Projects</h2>
-<input id="projName" placeholder="Project Name"><textarea id="projDesc" placeholder="Description"></textarea>
-<button class="btn" onclick="addProject()">Save Project to Supabase</button><div id="projList"></div>
+<!-- SCREEN 3: JOBS + CV -->
+<div id="jobs" class="hidden">
+<div class="card"><h2>💼 Job Board</h2><div id="jobsList"></div><h3>Post Job</h3><input id="jobTitle" placeholder="Job Title"><input id="jobCompany" placeholder="Company"><input id="jobSalary" placeholder="Salary"><button class="btn" onclick="postJob()">Post Job</button><p id="jobMsg"></p><h3>📩 My Applications</h3><div id="myApps"></div></div>
+<div class="card"><h2>📄 AI CV Builder</h2><input id="cvName" placeholder="Full Name"><input id="cvRole" placeholder="Role e.g Data Analyst"><input id="cvSkills" placeholder="Skills"><textarea id="cvExp" placeholder="Experience"></textarea><button class="btn" onclick="buildCV()">✨ Build CV</button><div id="cvPreview"></div></div>
 </div>
 
-<div id="admin" class="card hidden">
-<h2>🔐 Admin Dashboard - deeptech654@gmail.com</h2>
-<p>Users: <b id="statUsers">0</b> • Bookings: <b id="statBookings">0</b> • Revenue: ₦<b id="statRev">0</b></p>
-<p style="background:#00c853;color:#000;padding:10px;border-radius:12px;font-weight:800">PALMPAY RECEIVING: 9122857147 - BARNABAS PAUL</p>
-<input id="couponCode" placeholder="Coupon e.g DEEP50"><button class="dark" onclick="createCoupon()">Create Coupon</button><p id="couponMsg"></p>
-<input id="broadcastMsg" placeholder="Broadcast to all users"><button class="dark" onclick="broadcast()">Send Broadcast</button>
-<h3>🔑 Change Admin Password</h3>
-<input id="newPass" type="password" placeholder="New Password - 6+ characters">
-<button class="btn" onclick="changeAdminPass()">Change My Password</button>
-<p id="passMsg"></p>
-<h3>Approve / Reject Bookings</h3><div id="adminBookings"></div>
+<!-- SCREEN 4: PAYMENT -->
+<div id="payment" class="hidden">
+<div class="card"><h2>💳 Payment</h2><h1>🪙 <span id="coinWallet">0</span> Coins</h1>
+<h3>🎟️ Coupon</h3><input id="couponInput" placeholder="DEEP50"><button class="dark" onclick="applyCoupon()">Apply</button><p id="couponApplyMsg"></p>
+<div class="grid"><div class="card">5 Coins ₦5k<br><button class="btn" onclick="buyCoinsPaystack(5,5000)">Paystack</button></div><div class="card">10 Coins ₦10k<br><button class="btn" onclick="buyCoinsPaystack(10,10000)">Paystack</button></div><div class="card">25+2 ₦25k<br><button class="btn" onclick="buyCoinsPaystack(27,25000)">Paystack</button></div><div class="card">Pay Small Small<br><button class="btn" onclick="buyCoinsPaystack(10,10000)">₦10k Now</button></div></div>
+<h3>Manual - PalmPay / OPay</h3><div class="paybox">PALMPAY: 9122857147<br>BARNABAS PAUL<br>OPay: 9122857147</div>
+<input type="file" id="proofFile" accept="image/*"><input id="proofAmount" placeholder="Amount Paid"><input id="proofTxnId" placeholder="PalmPay Transaction ID"><button class="btn" onclick="uploadProof()">📤 Upload Proof + Txn ID</button><p id="proofMsg"></p><button class="btn" onclick="openWhatsAppGeneral()">💬 I Paid - WhatsApp</button>
+</div>
+<div class="card"><h2>📅 Booking + Payment Plan</h2><input id="bkName" placeholder="Your Name"><select id="bkCourse" onchange="calcPlan()"><option value="Data Analysis|50000">Data Analysis - ₦50,000</option><option value="Data Science|80000">Data Science - ₦80,000</option><option value="Machine Learning|100000">Machine Learning - ₦100,000</option></select><input id="bkDate" type="date"><input id="bkTime" type="time"><input id="bkCoupon" placeholder="Coupon"><select id="planType" onchange="calcPlan()"><option value="full">Pay Full Now</option><option value="plan3">Pay in 3 Parts</option><option value="plan2">Pay in 2 Parts</option></select><p id="planInfo">Full: ₦50,000</p><button class="btn" onclick="bookPaystack()">💳 Paystack</button><button class="dark" onclick="bookManual()">✅ Paid via PalmPay</button><p id="bookMsg"></p><div id="bookingList"></div><h3>📊 My Plan Progress</h3><div id="planProgress"></div></div>
+</div>
+
+<!-- SCREEN 5: HISTORY -->
+<div id="history" class="hidden">
+<div class="card"><h2>📜 History - Everything</h2><p>All your activities in one place</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="dark" onclick="filterHistory('all')">All</button><button class="dark" onclick="filterHistory('payment')">💳 Payments</button><button class="dark" onclick="filterHistory('learning')">📚 Learning</button><button class="dark" onclick="filterHistory('booking')">📅 Bookings</button></div>
+<div id="historyList"></div>
+<button class="dark" onclick="clearHistory()">🗑️ Clear History</button>
+</div>
+<div class="card"><h3>📊 My Stats</h3><p>Coins: <b id="histCoins">0</b> • XP: <b id="histXp">0</b> • Progress: <b id="histProg">0%</b> • Streak: <b id="histStreak">0</b></p><p>Total Spent: ₦<b id="histSpent">0</b></p></div>
+</div>
+
+<!-- SCREEN 6: SHOP + CHAT + COMMUNITY -->
+<div id="shopchat" class="hidden">
+<div class="card"><h2>🛒 Coin Shop</h2><div class="grid"><div class="card"><b>📄 Certificate Fast-Track</b><p>5 Coins</p><button class="gold" onclick="buyShopItem('Certificate Fast-Track',5)">Buy</button></div><div class="card"><b>👨‍🏫 Mentoring 30min</b><p>10 Coins</p><button class="gold" onclick="buyShopItem('Mentoring',10)">Buy</button></div><div class="card"><b>📝 CV Review</b><p>3 Coins</p><button class="gold" onclick="buyShopItem('CV Review',3)">Buy</button></div><div class="card"><b>💼 Job Referral</b><p>15 Coins</p><button class="gold" onclick="buyShopItem('Job Referral',15)">Buy</button></div></div><div id="shopMsg"></div></div>
+<div class="card"><h2>💬 Live Chat</h2><div class="chatbox" id="chatBox"></div><div style="display:flex;gap:6px"><input id="chatInput" placeholder="Type..."><button class="btn" onclick="sendChat()">Send</button></div></div>
+<div class="card"><h2>💬 Wins Wall + Leaderboard</h2><input id="winName" placeholder="Your Name"><textarea id="winText" placeholder="Share win..."></textarea><button class="btn" onclick="postWin()">Post Win 🎉</button><div id="winsList"></div><h3>🏆 Leaderboard</h3><div id="leaderList"></div><button class="dark" onclick="loadLeaderboard()">Refresh</button></div>
+<div class="card"><h2>📹 Live Class Inside App</h2><p id="liveStatus">Not Joined</p><div id="liveVideoBox"></div><button class="btn" onclick="joinLiveInside()">▶️ Join Live</button> <button class="dark" onclick="leaveLive()">Leave</button> <button class="dark" onclick="markAttendance()">✅ Attendance +20 XP</button><div class="chatbox" id="liveChatBox" style="margin-top:8px"></div><div style="display:flex;gap:6px"><input id="liveChatInput" placeholder="Ask in live..."><button class="btn" onclick="sendLiveChat()">Send</button></div></div>
+<div class="card"><h2>Model Playground</h2><input type="file" id="csvFile" accept=".csv"><button class="btn" onclick="runModel()">Run Model</button><p id="modelOut"></p><canvas id="chart" width="300" height="140" style="background:#fff;width:100%;border-radius:12px"></canvas></div>
+<div class="card"><h2>My Projects</h2><input id="projName" placeholder="Project Name"><textarea id="projDesc" placeholder="Description"></textarea><button class="btn" onclick="addProject()">Save Project</button><div id="projList"></div></div>
+</div>
+
+<!-- SCREEN 7: ADMIN -->
+<div id="admin" class="hidden">
+<div class="card"><h2>🔐 Admin - deeptech654@gmail.com</h2><p>Users: <b id="statUsers">0</b> • Bookings: <b id="statBookings">0</b> • Revenue: ₦<b id="statRev">0</b></p><div class="paybox">PALMPAY: 9122857147 - BARNABAS PAUL</div>
+<canvas id="adminChart" width="300" height="120" style="background:#fff;width:100%;border-radius:12px"></canvas><p id="adminChartText"></p></div>
+
+<div class="card"><h2>📸 Admin - Add Media for Students</h2><p>Upload from your PHONE FILES: Images, Video, Audio, PDF, etc. Students see it on Home + Training!</p>
+<h3>🖼️ Add Image</h3><input type="file" id="adminImg" accept="image/*"><input id="adminImgTitle" placeholder="Image Title e.g Lesson 1 - Excel"><button class="btn" onclick="adminAddImage()">📸 Add Image</button>
+<h3>🎥 Add Video</h3><input type="file" id="adminVideo" accept="video/*"><input id="adminVideoTitle" placeholder="Video Title"><button class="btn" onclick="adminAddVideo()">🎥 Add Video</button>
+<h3>🎧 Add Audio / Voice Note</h3><input type="file" id="adminAudio" accept="audio/*"><input id="adminAudioTitle" placeholder="Audio Title e.g Voice Lesson"><button class="btn" onclick="adminAddAudio()">🎧 Add Audio</button>
+<h3>📁 Add File / PDF / Notes</h3><input type="file" id="adminFile" accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx"><input id="adminFileTitle" placeholder="File Title e.g Notes PDF"><button class="btn" onclick="adminAddFile()">📁 Add File</button>
+<p id="adminMediaMsg"></p>
+<h3>🗂️ All Media (Students See This)</h3><div id="adminMediaList" class="mediaBox"></div>
+</div>
+
+<div class="card"><h3>💼 Post Job</h3><input id="adminJobTitle" placeholder="Job Title"><input id="adminJobSalary" placeholder="Salary"><button class="dark" onclick="adminPostJob()">Post Job</button>
+<h3>📝 Post Assignment</h3><input id="adminAssign" placeholder="Assignment..."><button class="dark" onclick="postAssignment()">Post</button>
+<h3>🎟️ Create Coupon</h3><input id="couponCode" placeholder="DEEP50"><input id="couponDisc" type="number" placeholder="Discount %"><button class="dark" onclick="createCoupon()">Create</button><p id="couponMsg"></p><div id="couponList"></div>
+<h3>📢 Broadcast</h3><input id="broadcastMsg" placeholder="Live Class 6pm!"><button class="dark" onclick="broadcast()">Send to All</button>
+<h3>🔑 Change Password</h3><input id="newPass" type="password" placeholder="New Password"><button class="btn" onclick="changeAdminPass()">Change Password</button><p id="passMsg"></p>
+<h3>💳 Payment Proofs</h3><div id="proofList"></div>
+<h3>📩 Job Applications</h3><div id="adminApps"></div>
+<h3>Bookings</h3><div id="adminBookings"></div>
+</div>
+</div>
+
+<!-- SCREEN 8: SETTINGS -->
+<div id="settings" class="hidden">
+<div class="card"><h2>⚙️ Settings</h2>
+<div class="settingRow"><span>🌙 Dark / Light Theme</span><button class="dark" onclick="toggleTheme()">Toggle Theme</button></div>
+<div class="settingRow"><span>🌍 Language</span><select id="langSel" onchange="changeLang()" style="width:130px"><option value="en">English</option><option value="pidgin">Pidgin</option><option value="fr">French</option></select></div>
+<div class="settingRow"><span>🔔 Notifications</span><button class="dark" onclick="toggleNotif()">ON / OFF</button></div>
+<div class="settingRow"><span>📱 Install App</span><button class="gold" onclick="installApp()">Install</button></div>
+<div class="settingRow"><span>💬 WhatsApp Support</span><button class="green" onclick="openWhatsAppGeneral()">Chat 9122857147</button></div>
+</div>
+<div class="card"><h3>👤 My Account</h3><p id="settingsUser">Login to see</p><input id="newPassAuth" type="password" placeholder="New Password"><button class="dark" onclick="changeAdminPass()">🔑 Change My Password</button><p id="passMsgAuth"></p><button class="dark" onclick="forgot()">Forgot Password - Email Reset</button></div>
+<div class="card"><h3>👨‍👩‍👧 Parent Dashboard</h3><input id="parentEmail" placeholder="Child's Email"><button class="btn" onclick="checkChild()">See Child Progress</button><div id="parentResult"></div><p>Your Email: <b id="myEmailParent"></b></p><button class="dark" onclick="shareParent()">Share with Parent</button></div>
+<div class="card"><h3>🚪 Logout / Delete</h3><button class="btn" onclick="logout()">Logout</button><button class="dark" onclick="clearHistory()">Clear My History</button><p style="font-size:12px;color:#888">Deep Tech v12 • PalmPay 9122857147 Barnabas Paul • deep-tech.pages.dev</p></div>
+</div>
+
+<!-- SCREEN 9: AUTH / PROFILE -->
+<div id="auth" class="hidden">
+<div class="card"><h2>👤 Login / Signup</h2><input id="suName" placeholder="Full Names"><input id="suEmail" placeholder="Email"><input id="suPass" type="password" placeholder="Password"><select id="suCountry"><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>USA</option><option>UK</option><option>Other</option></select><input id="refCode" placeholder="Referral Code"><label><input type="checkbox" id="agree" style="width:auto"> I Agree</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="signup()">Create +2 Coins</button><button class="dark" onclick="login()">Login</button><button class="dark" onclick="forgot()">Forgot</button><button class="dark" onclick="logout()">Logout</button></div><p id="authMsg"></p><p>Your Profile: <b id="profileInfo"></b></p></div>
+</div>
+
+<!-- BOTTOM NAV - PHONE STYLE -->
+<div class="bottomnav">
+<button onclick="show('home')" id="nav-home" class="active"><span>🏠</span>Home</button>
+<button onclick="show('training')" id="nav-training"><span>📚</span>Learn</button>
+<button onclick="show('jobs')" id="nav-jobs"><span>💼</span>Jobs</button>
+<button onclick="show('payment')" id="nav-payment"><span>💳</span>Pay</button>
+<button onclick="show('history')" id="nav-history"><span>📜</span>History</button>
+<button onclick="show('shopchat')" id="nav-shopchat"><span>💬</span>Chat</button>
+<button onclick="show('admin')" id="nav-admin"><span>👑</span>Admin</button>
+<button onclick="show('settings')" id="nav-settings"><span>⚙️</span>Settings</button>
+<button onclick="show('auth')" id="nav-auth"><span>👤</span>Me</button>
+</div>
+
 </div>
 
 <script>
-// ===== YOUR REAL KEYS - ALREADY FILLED =====
 const SUPABASE_URL='https://reuiuakzrjvtqrjjkqmg.supabase.co';
 const SUPABASE_KEY='sb_publishable_5_d3jXc10-1LvImHXD9wWw__k3SUX3y';
 const PAYSTACK_KEY='PASTE_YOUR_PAYSTACK_PUBLIC_KEY';
 const WHATSAPP_NUMBER='2349122857147';
 const ADMIN_EMAIL='deeptech654@gmail.com';
-const PALMPAY_NUMBER='9122857147';
-const PALMPAY_NAME='Barnabas Paul';
-// ===================================
-let supabaseClient=null;
-try{ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ console.log('Supabase error',e); }
-let currentUser=null, profile=null, bookings=[], projects=[], coupons={DEEPTECH50:50};
-let learnSec=0, learnInt=null, learning=false, charged=0, coinBal=0, xpVal=0;
-function show(id){['home','auth','training','wallet','booking','model','projects','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+let supabaseClient=null; try{ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){}
+let historyStack=['home'];
+let currentUser=null, profile=null, bookings=[], projects=[], txns=JSON.parse(localStorage.getItem('deeptech_txns')||'[]'), wins=JSON.parse(localStorage.getItem('deeptech_wins')||'[{"name":"Chiamaka","text":"🎉 Got Data Job ₦350k!","likes":24}]'), proofs=JSON.parse(localStorage.getItem('deeptech_proofs')||'[]'), coupons=JSON.parse(localStorage.getItem('deeptech_coupons')||'{"DEEP50":50}'), refs=parseInt(localStorage.getItem('deeptech_refs')||'0'), notifMsg=localStorage.getItem('deeptech_notif')||'', chats=JSON.parse(localStorage.getItem('deeptech_chats')||'[{"name":"Barnabas","text":"Welcome to Deep Tech! 👋"}]'), streak=parseInt(localStorage.getItem('deeptech_streak')||'0'), lastDaily=localStorage.getItem('deeptech_lastDaily')||'', lastSpin=localStorage.getItem('deeptech_lastSpin')||'', badges=JSON.parse(localStorage.getItem('deeptech_badges')||'[]'), jobs=JSON.parse(localStorage.getItem('deeptech_jobs')||'[{"title":"Junior Data Analyst","company":"Lagos Fintech","salary":"₦250,000","desc":"Excel + SQL + Power BI"},{"title":"Data Intern","company":"Deep Tech Partners","salary":"₦120,000","desc":"For Deep Tech students"}]'), apps=JSON.parse(localStorage.getItem('deeptech_apps')||'[]'), plans=JSON.parse(localStorage.getItem('deeptech_plans')||'[]'), medias=JSON.parse(localStorage.getItem('deeptech_medias')||'[]'), histFilter='all', notifOn=true;
+let learnSec=0, learnInt=null, learning=false, coinBal=0, xpVal=0, discountPct=0, interviewStep=0;
+let examQs=[{q:"What is Python used for?",o:["Data & AI","Cooking","Driving"],a:0},{q:"What does SQL do?",o:["Manage Databases","Make Music","Draw"],a:0},{q:"What is ML?",o:["Computer learns from data","Computer sleeps","Computer eats"],a:0},{q:"Excel tool?",o:["Pivot Table","Paint","Game"],a:0},{q:"0.9 Coin per?",o:["Hour","Minute","Year"],a:0}];
+let videos={"Data Analysis":"https://www.youtube.com/embed/7x7jF8h5wYQ","Data Science":"https://www.youtube.com/embed/ua-CiDNNj30","Machine Learning":"https://www.youtube.com/embed/i_LwzRVP7bg","Analytics Engineering":"https://www.youtube.com/embed/7x7jF8h5wYQ","Web Development":"https://www.youtube.com/embed/3J-E2qYxP14"};
+let allCourses=[{n:"Data Analysis",d:"Excel, SQL, Power BI"},{n:"Data Science",d:"Python, Pandas, ML"},{n:"Machine Learning",d:"Models, AI"},{n:"Web Development",d:"HTML, CSS, JS"},{n:"Python Mastery",d:"Python Zero to Pro"}];
+let interviewQs=["Tell me about yourself","What is SQL? Give example","What is Pandas?","How would you clean dirty data?","Why should we hire you?"];
+// PHONE NAVIGATION WITH BACK
+function show(id, push=true){ ['home','training','jobs','payment','history','shopchat','admin','settings','auth'].forEach(x=>{let el=document.getElementById(x); if(el) el.classList.add('hidden');}); let el=document.getElementById(id); if(el) el.classList.remove('hidden'); document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active')); let nav=document.getElementById('nav-'+id); if(nav) nav.classList.add('active'); if(push && historyStack[historyStack.length-1]!==id) historyStack.push(id); window.scrollTo(0,0); if(id=='history') renderHistory(); if(id=='shopchat'){renderChat(); renderWins(); loadLeaderboard();} if(id=='jobs') renderJobs(); if(id=='admin') drawAdminChart(); renderMedia(); }
+function goBack(){ if(historyStack.length>1){ historyStack.pop(); let prev=historyStack[historyStack.length-1]; show(prev,false); } else { show('home',false); } }
 function toggleTheme(){document.body.classList.toggle('light');}
-function openWhatsAppGeneral(){window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I paid to PalmPay 9122857147 Barnabas Paul. Here is my proof.'),'_blank');}
-function copyRefer(){navigator.clipboard.writeText('https://deeptech.ng/r/USER123');alert('Referral copied! 3 DT Coin per friend');}
-async function checkUser(){
-  if(!supabaseClient) return;
-  const {data}=await supabaseClient.auth.getUser(); currentUser=data.user;
-  if(currentUser){
-    const {data:p}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();
-    profile=p; if(p){coinBal=p.coins||0; xpVal=p.xp||0;}
-    loadBookings(); loadProjects();
-  }
-  updateUI();
-}
-async function signup(){
-  if(!document.getElementById('agree').checked) return alert('Tick Agree first');
-  let email=document.getElementById('suEmail').value.trim(), pass=document.getElementById('suPass').value, name=document.getElementById('suName').value;
-  const {data,error}=await supabaseClient.auth.signUp({email,password:pass});
-  if(error) return alert(error.message);
-  if(data.user) await supabaseClient.from('profiles').insert({id:data.user.id,full_name:name,email:email,country:document.getElementById('suCountry').value,coins:2,xp:0,progress:0});
-  document.getElementById('authMsg').innerText='✅ Created! +2 Coins. Check email if needed, then Login.'; checkUser();
-}
-async function login(){
-  let email=document.getElementById('suEmail').value.trim(), pass=document.getElementById('suPass').value;
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass});
-  if(error) return alert(error.message); checkUser(); show('home');
-}
-async function forgot(){ const {error}=await supabaseClient.auth.resetPasswordForEmail(document.getElementById('suEmail').value); alert(error?error.message:'Reset link sent to email'); }
+function toggleNotif(){ notifOn=!notifOn; alert(notifOn?'🔔 Notifications ON':'🔕 Notifications OFF'); }
+function installApp(){ alert('📱 Tap Share / 3 dots > Add to Home Screen > Add. Deep Tech on your phone!'); }
+function changeLang(){ let l=document.getElementById('langSel').value; alert(l=='pidgin'?'Pidgin Mode: Welcome! Learn well!':l=='fr'?'Mode Français!':'English Mode'); }
+function searchCourses(){ let q=document.getElementById('searchInput').value.toLowerCase(); if(!q){document.getElementById('searchResults').innerHTML=''; return;} let f=allCourses.filter(c=>c.n.toLowerCase().includes(q)); document.getElementById('searchResults').innerHTML=f.map(c=>'<div class="card"><b>'+c.n+'</b> - '+c.d+' <button class="btn" onclick="show(\'training\')">Learn</button></div>').join('')||'Not found'; }
+// ADMIN MEDIA - IMAGES VIDEO AUDIO FILES FROM PHONE
+function readFileAsDataURL(file, cb){ let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(file); }
+function adminAddImage(){ let f=document.getElementById('adminImg').files[0]; if(!f) return alert('Choose image from phone files first'); let t=document.getElementById('adminImgTitle').value||f.name; readFileAsDataURL(f, url=>{ medias.unshift({type:'image',title:t,url:url,date:new Date().toLocaleString()}); localStorage.setItem('deeptech_medias',JSON.stringify(medias)); document.getElementById('adminMediaMsg').innerText='✅ Image added! Students can see it now'; addHistory('Added Image: '+t,'learning'); renderMedia(); }); }
+function adminAddVideo(){ let f=document.getElementById('adminVideo').files[0]; if(!f) return alert('Choose video from phone'); let t=document.getElementById('adminVideoTitle').value||f.name; readFileAsDataURL(f, url=>{ medias.unshift({type:'video',title:t,url:url,date:new Date().toLocaleString()}); localStorage.setItem('deeptech_medias',JSON.stringify(medias)); document.getElementById('adminMediaMsg').innerText='✅ Video added!'; addHistory('Added Video: '+t,'learning'); renderMedia(); }); }
+function adminAddAudio(){ let f=document.getElementById('adminAudio').files[0]; if(!f) return alert('Choose audio / voice note'); let t=document.getElementById('adminAudioTitle').value||f.name; readFileAsDataURL(f, url=>{ medias.unshift({type:'audio',title:t,url:url,date:new Date().toLocaleString()}); localStorage.setItem('deeptech_medias',JSON.stringify(medias)); document.getElementById('adminMediaMsg').innerText='✅ Audio added!'; addHistory('Added Audio: '+t,'learning'); renderMedia(); }); }
+function adminAddFile(){ let f=document.getElementById('adminFile').files[0]; if(!f) return alert('Choose PDF / file'); let t=document.getElementById('adminFileTitle').value||f.name; readFileAsDataURL(f, url=>{ medias.unshift({type:'file',title:t,url:url,fileName:f.name,date:new Date().toLocaleString()}); localStorage.setItem('deeptech_medias',JSON.stringify(medias)); document.getElementById('adminMediaMsg').innerText='✅ File added!'; addHistory('Added File: '+t,'learning'); renderMedia(); }); }
+function renderMedia(){ let html=medias.map((m,i)=>{ if(m.type=='image') return '<div class="card"><b>🖼️ '+m.title+'</b><img src="'+m.url+'" style="width:100%;border-radius:12px"><p>'+m.date+'</p><button class="dark" onclick="deleteMedia('+i+')">Delete</button></div>'; if(m.type=='video') return '<div class="card"><b>🎥 '+m.title+'</b><video controls src="'+m.url+'" style="width:100%;border-radius:12px"></video><p>'+m.date+'</p><button class="dark" onclick="deleteMedia('+i+')">Delete</button></div>'; if(m.type=='audio') return '<div class="card"><b>🎧 '+m.title+'</b><audio controls src="'+m.url+'" style="width:100%"></audio><p>'+m.date+'</p><button class="dark" onclick="deleteMedia('+i+')">Delete</button></div>'; return '<div class="card"><b>📁 '+m.title+'</b><p>File: '+m.fileName+'</p><a href="'+m.url+'" download="'+m.fileName+'" style="color:#00d4ff">📥 Download File</a><p>'+m.date+'</p><button class="dark" onclick="deleteMedia('+i+')">Delete</button></div>'; }).join('')||'No media yet. Admin, upload from phone files!'; let adminEl=document.getElementById('adminMediaList'); if(adminEl) adminEl.innerHTML=html; let homeEl=document.getElementById('mediaHome'); if(homeEl) homeEl.innerHTML=medias.slice(0,2).map(m=>'<p><b>'+m.title+'</b> - '+m.type+'</p>').join('')||'No media yet'; let audioEl=document.getElementById('audioList'); if(audioEl) audioEl.innerHTML=medias.filter(m=>m.type=='audio').map(m=>'<p><b>🎧 '+m.title+'</b></p><audio controls src="'+m.url+'" style="width:100%"></audio>').join('')||'No audio yet'; let fileEl=document.getElementById('fileList'); if(fileEl) fileEl.innerHTML=medias.filter(m=>m.type=='file').map(m=>'<p><b>📁 '+m.title+'</b> - <a href="'+m.url+'" download="'+m.fileName+'" style="color:#00d4ff">Download</a></p>').join('')||'No files yet'; }
+function deleteMedia(i){ if(!confirm('Delete this media?')) return; medias.splice(i,1); localStorage.setItem('deeptech_medias',JSON.stringify(medias)); renderMedia(); }
+// HISTORY
+function addHistory(text,type){ let h=JSON.parse(localStorage.getItem('deeptech_history')||'[]'); h.unshift({text:text,type:type||'all',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_history',JSON.stringify(h)); }
+function renderHistory(){ let h=JSON.parse(localStorage.getItem('deeptech_history')||'[]'); let filtered=histFilter=='all'?h:h.filter(x=>x.type==histFilter); document.getElementById('historyList').innerHTML=filtered.map(x=>'<div class="card">📜 '+x.text+'<br><small>'+x.date+' • '+x.type+'</small></div>').join('')||'No history yet. Do something - learn, pay, etc!'; document.getElementById('historyCount').innerText=h.length+' activities'; document.getElementById('histCoins').innerText=coinBal.toFixed(1); document.getElementById('histXp').innerText=xpVal; document.getElementById('histProg').innerText=(profile?profile.progress:0)+'%'; document.getElementById('histStreak').innerText=streak; document.getElementById('histSpent').innerText=txns.reduce((s,t)=>s+(parseInt(t.amount)||0),0); }
+function filterHistory(f){ histFilter=f; renderHistory(); }
+function clearHistory(){ if(!confirm('Clear all history?')) return; localStorage.removeItem('deeptech_history'); localStorage.setItem('deeptech_txns',JSON.stringify([])); txns=[]; renderHistory(); updateUI(); alert('History cleared'); }
+// OTHER FEATURES
+function claimDaily(){ let today=new Date().toDateString(); if(lastDaily===today) return alert('Already claimed today!'); streak++; if(streak>=7){coinBal+=10; alert('🔥 7-Day Streak! +10 Bonus!'); streak=0;} else {coinBal+=1; alert('🎁 +1 Coin! Streak: '+streak);} lastDaily=today; localStorage.setItem('deeptech_lastDaily',today); localStorage.setItem('deeptech_streak',streak); addHistory('Claimed Daily Bonus +1 Coin','learning'); saveProfile(); updateUI(); renderStreakCal(); }
+function renderStreakCal(){ document.getElementById('streakCal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>'<span style="display:inline-block;background:'+(i<streak?'#00c853':'#1a2450')+';padding:10px;margin:3px;border-radius:10px">'+d+' '+(i<streak?'✅':'')+'</span>').join(''); }
+function spinWheel(){ let today=new Date().toDateString(); if(lastSpin===today) return alert('Already spun today!'); let prizes=['+1 Coin','+2 Coins','+5 Coins','+10 XP','+20 XP']; let win=prizes[Math.floor(Math.random()*prizes.length)]; document.getElementById('spinResult').innerText='🎉 Won: '+win; if(win.includes('Coin')) coinBal+=parseInt(win); else xpVal+=parseInt(win); lastSpin=today; localStorage.setItem('deeptech_lastSpin',today); addHistory('Spin Wheel won '+win,'learning'); saveProfile(); updateUI(); }
+function checkBadges(){ let nb=[]; if((profile?.progress||0)>=20 && !badges.includes('First Lesson')) nb.push('First Lesson'); if(txns.length>0 && !badges.includes('First Payment')) nb.push('First Payment'); if((profile?.progress||0)>=100 && !badges.includes('Graduate')) nb.push('Graduate'); if(nb.length){ badges=[...badges,...nb]; localStorage.setItem('deeptech_badges',JSON.stringify(badges)); alert('🏅 Badge: '+nb.join(', ')); } document.getElementById('badgeList').innerHTML=badges.length?badges.map(b=>'<span class="badge" style="background:#FFD700;margin:3px;display:inline-block">🏅 '+b+'</span> ').join(''):'No badges yet'; }
+function buyShopItem(name,cost){ if(!currentUser) return alert('Login first'); if(coinBal<cost) return alert('Need '+cost+' Coins'); coinBal-=cost; txns.push({type:'Shop: '+name,amount:cost,status:'Bought',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_txns',JSON.stringify(txns)); addHistory('Bought Shop: '+name+' for '+cost+' Coins','payment'); document.getElementById('shopMsg').innerText='✅ Bought '+name; saveProfile(); updateUI(); }
+function sendChat(){ let t=document.getElementById('chatInput').value; if(!t) return; chats.push({name:profile?profile.full_name:'Guest',text:t}); localStorage.setItem('deeptech_chats',JSON.stringify(chats)); document.getElementById('chatInput').value=''; renderChat(); addHistory('Sent chat message','learning'); }
+function renderChat(){ document.getElementById('chatBox').innerHTML=chats.map(c=>'<p><b>'+c.name+':</b> '+c.text+'</p>').join(''); }
+function openWhatsAppGeneral(){window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I paid to PalmPay 9122857147 Barnabas Paul.'),'_blank');}
+function copyRefer(){let link='https://deep-tech.pages.dev/?ref='+(profile?profile.id?.slice(0,6).toUpperCase():'USER123'); navigator.clipboard.writeText(link); alert('Copied! '+link);}
+function shareWhatsAppRefer(){let link='https://deep-tech.pages.dev/?ref='+(profile?profile.id?.slice(0,6).toUpperCase():'USER123'); window.open('https://wa.me/?text='+encodeURIComponent('Join Deep Tech! '+link),'_blank');}
+function quickAsk(q){document.getElementById('robotInput').value=q; askRobot();}
+function askRobot(){let q=(document.getElementById('robotInput').value||'').toLowerCase(); let ans='Great question! '; if(q.includes('python')) ans+='Python is #1 for Data.'; else if(q.includes('sql')) ans+='SQL: SELECT * FROM table...'; else if(q.includes('job')) ans+='Excel+SQL+Python + 3 Projects + LinkedIn'; else ans+='Break into small steps. You have '+coinBal.toFixed(1)+' coins.'; document.getElementById('robotBox').innerText='Barnabas AI: '+ans;}
+function renderJobs(){ document.getElementById('jobsList').innerHTML=jobs.map((j,i)=>'<div class="card"><b>💼 '+j.title+'</b><p>'+j.company+' • '+j.salary+'</p><p>'+j.desc+'</p><button class="btn" onclick="applyJob('+i+')">Apply Now</button></div>').join(''); document.getElementById('myApps').innerHTML=apps.map(a=>'<div class="card">📩 '+a.title+' - '+a.status+'</div>').join('')||'No applications'; document.getElementById('adminApps').innerHTML=apps.map((a,i)=>'<div class="card">'+a.title+' - '+a.name+' - '+a.status+' <button onclick="approveApp('+i+')">Approve</button></div>').join('')||'No apps'; }
+function applyJob(i){ if(!currentUser) return alert('Login first'); let j=jobs[i]; apps.push({title:j.title,name:profile?profile.full_name:'Student',email:currentUser.email,status:'Pending',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_apps',JSON.stringify(apps)); addHistory('Applied to Job: '+j.title,'learning'); alert('✅ Applied! +10 XP'); xpVal+=10; saveProfile(); updateUI(); renderJobs(); }
+function approveApp(i){ apps[i].status='Approved - Interview!'; localStorage.setItem('deeptech_apps',JSON.stringify(apps)); renderJobs(); }
+function postJob(){ let t=document.getElementById('jobTitle').value, c=document.getElementById('jobCompany').value, s=document.getElementById('jobSalary').value; if(!t||!c) return alert('Fill title + company'); jobs.unshift({title:t,company:c,salary:s||'Negotiable',desc:'Contact for details'}); localStorage.setItem('deeptech_jobs',JSON.stringify(jobs)); document.getElementById('jobMsg').innerText='✅ Job posted!'; renderJobs(); }
+function adminPostJob(){ let t=document.getElementById('adminJobTitle').value, s=document.getElementById('adminJobSalary').value; if(!t) return alert('Enter title'); jobs.unshift({title:t,company:'Deep Tech Partners',salary:s||'₦200,000',desc:'For Deep Tech graduates'}); localStorage.setItem('deeptech_jobs',JSON.stringify(jobs)); renderJobs(); alert('✅ Job posted!'); }
+function buildCV(){ let n=document.getElementById('cvName').value||(profile?profile.full_name:'Your Name'); let r=document.getElementById('cvRole').value||'Data Analyst'; let sk=document.getElementById('cvSkills').value||'Excel, SQL, Python'; let ex=document.getElementById('cvExp').value||'Deep Tech Graduate'; document.getElementById('cvPreview').innerHTML='<div id="cvDiv" style="background:#fff;color:#000;padding:15px;border-radius:12px"><h2>'+n+'</h2><h3>'+r+'</h3><p>'+(currentUser?currentUser.email:'')+'</p><h3>SKILLS</h3><p>'+sk+'</p><h3>EXPERIENCE</h3><p>'+ex+'</p><p>Deep Tech Certificate</p></div><button class="gold" onclick="downloadCV()">📄 Download CV PDF</button>'; }
+function downloadCV(){ html2pdf().from(document.getElementById('cvDiv')).save('My-CV.pdf'); }
+function checkChild(){ let em=document.getElementById('parentEmail').value.trim().toLowerCase(); if(!em) return alert('Enter child email'); if(currentUser && currentUser.email.toLowerCase()===em){ document.getElementById('parentResult').innerHTML='<div class="card" style="background:#00c853;color:#000"><h3>'+(profile?profile.full_name:'Student')+'</h3><p>Progress: '+(profile?.progress||0)+'% • XP: '+xpVal+' • Coins: '+coinBal.toFixed(1)+'</p></div>'; } else { document.getElementById('parentResult').innerHTML='<div class="card"><p>Demo: For '+em+' - Progress 65% • XP 320 • Coins 12.5 • Ask child to login on same phone to see LIVE.</p></div>'; } }
+function shareParent(){ window.open('https://wa.me/?text='+encodeURIComponent('Hi Mum/Dad! Track my Deep Tech: https://deep-tech.pages.dev My email: '+(currentUser?currentUser.email:'')),'_blank'); }
+function joinLiveInside(){ document.getElementById('liveStatus').innerText='🟢 LIVE NOW'; document.getElementById('liveVideoBox').innerHTML='<iframe width="100%" height="220" src="https://www.youtube.com/embed/7x7jF8h5wYQ" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>'; markAttendance(); }
+function leaveLive(){ document.getElementById('liveStatus').innerText='Left class'; document.getElementById('liveVideoBox').innerHTML=''; }
+function sendLiveChat(){ let t=document.getElementById('liveChatInput').value; if(!t) return; document.getElementById('liveChatBox').innerHTML+='<p><b>'+(profile?profile.full_name:'Student')+':</b> '+t+'</p>'; document.getElementById('liveChatInput').value=''; }
+function startInterview(){ interviewStep=0; document.getElementById('interviewBox').innerHTML='<div class="card"><b>🎤 Q1:</b> '+interviewQs[0]+'<br><input id="interviewAns" placeholder="Answer..."><button class="btn" onclick="nextInterview()">Next →</button></div>'; }
+function nextInterview(){ interviewStep++; if(interviewStep>=interviewQs.length){ document.getElementById('interviewBox').innerHTML='<div class="card" style="background:#00c853;color:#000"><b>🎉 Interview Complete! Score 85/100</b></div>'; xpVal+=20; saveProfile(); updateUI(); return; } document.getElementById('interviewBox').innerHTML='<div class="card"><b>🎤 Q'+(interviewStep+1)+':</b> '+interviewQs[interviewStep]+'<br><input id="interviewAns" placeholder="Answer..."><button class="btn" onclick="nextInterview()">Next →</button></div>'; }
+function calcPlan(){ let parts=document.getElementById('bkCourse').value.split('|'); let total=parseInt(parts[1]); let type=document.getElementById('planType').value; let coup=document.getElementById('bkCoupon').value.trim().toUpperCase(); if(coupons[coup]) total=Math.round(total*(100-coupons[coup])/100); if(type=='plan3') document.getElementById('planInfo').innerText='Pay in 3: ₦'+Math.round(total/3)+' now + 2 more. Total ₦'+total; else if(type=='plan2') document.getElementById('planInfo').innerText='Pay in 2: ₦'+Math.round(total/2)+' now + rest. Total ₦'+total; else document.getElementById('planInfo').innerText='Full: ₦'+total+' now'; }
+async function checkUser(){ if(!supabaseClient) return; const {data}=await supabaseClient.auth.getUser(); currentUser=data.user; if(currentUser){ const {data:p}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single(); profile=p; if(p){coinBal=p.coins||0; xpVal=p.xp||0;} loadBookings(); loadProjects(); } updateUI(); renderExam(); loadVideo(); renderWins(); renderChat(); renderStreakCal(); checkBadges(); renderJobs(); calcPlan(); renderMedia(); renderHistory(); if(notifMsg){document.getElementById('notifBar').classList.remove('hidden'); document.getElementById('notifText').innerText=notifMsg;} let urlParams=new URLSearchParams(window.location.search); if(urlParams.get('ref')) localStorage.setItem('pending_ref',urlParams.get('ref')); document.getElementById('myEmailParent').innerText=currentUser?currentUser.email:'Login'; document.getElementById('settingsUser').innerText=currentUser?(profile?profile.full_name+' • '+currentUser.email:''):'Not logged in'; document.getElementById('profileInfo').innerText=currentUser?(profile?profile.full_name+' • '+currentUser.email+' • Coins '+coinBal.toFixed(1)):'Not logged in'; }
+async function signup(){ if(!document.getElementById('agree').checked) return alert('Tick Agree'); let email=document.getElementById('suEmail').value.trim(), pass=document.getElementById('suPass').value, name=document.getElementById('suName').value; const {data,error}=await supabaseClient.auth.signUp({email,password:pass}); if(error) return alert(error.message); if(data.user){ let refCode=document.getElementById('refCode').value||localStorage.getItem('pending_ref')||''; let bonus=refCode?5:2; if(refCode){refs+=3; localStorage.setItem('deeptech_refs',refs);} await supabaseClient.from('profiles').insert({id:data.user.id,full_name:name,email:email,country:document.getElementById('suCountry').value,coins:bonus,xp:0,progress:0}); } document.getElementById('authMsg').innerText='✅ Created! +'+(document.getElementById('refCode').value?5:2)+' Coins'; addHistory('Signed up','learning'); checkUser(); }
+async function login(){ let email=document.getElementById('suEmail').value.trim(), pass=document.getElementById('suPass').value; const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass}); if(error) return alert(error.message); addHistory('Logged in','learning'); checkUser(); show('home'); }
+async function forgot(){ const {error}=await supabaseClient.auth.resetPasswordForEmail(document.getElementById('suEmail').value); alert(error?error.message:'Reset sent'); }
 async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
-async function changeAdminPass(){
-  let np = document.getElementById('newPass')?.value || document.getElementById('newPassAuth')?.value;
-  // If both exist, prefer the one that is visible / filled
-  if(document.getElementById('newPass') && document.getElementById('newPass').value) np = document.getElementById('newPass').value;
-  if(document.getElementById('newPassAuth') && document.getElementById('newPassAuth').value) np = document.getElementById('newPassAuth').value;
-  if(!np || np.length < 6) return alert('Password must be 6+ characters');
-  if(!currentUser) return alert('Login first as deeptech654@gmail.com');
-  const {error} = await supabaseClient.auth.updateUser({password: np});
-  if(error) return alert(error.message);
-  if(document.getElementById('passMsg')) document.getElementById('passMsg').innerText = '✅ Password changed! Use new password next login.';
-  if(document.getElementById('passMsgAuth')) document.getElementById('passMsgAuth').innerText = '✅ Password changed!';
-  if(document.getElementById('newPass')) document.getElementById('newPass').value='';
-  if(document.getElementById('newPassAuth')) document.getElementById('newPassAuth').value='';
-  alert('✅ Password Changed Successfully');
-}
-async function saveProfile(){
-  if(!currentUser||!profile) return;
-  await supabaseClient.from('profiles').update({coins:coinBal,xp:xpVal,progress:profile.progress}).eq('id',currentUser.id);
-}
-function updateUI(){
-  document.getElementById('topUser').innerText = profile? (profile.full_name+' ('+profile.email+')') : (currentUser?currentUser.email:'Not logged in');
-  document.getElementById('coinTop').innerText=coinBal.toFixed(1); document.getElementById('xpTop').innerText=xpVal;
-  document.getElementById('coinHome').innerText=coinBal.toFixed(1); document.getElementById('coinWallet').innerText=coinBal.toFixed(1);
-  document.getElementById('progText').innerText=(profile?profile.progress:0)+'%'; document.getElementById('progBar').style.width=(profile?profile.progress:0)+'%';
-  document.getElementById('bookingList').innerHTML=bookings.map(b=>'<div class="card">'+b.course+' - '+b.status+' - ₦'+b.amount+'</div>').join('')||'No bookings';
-  document.getElementById('projList').innerHTML=projects.map(p=>'<div class="card"><b>'+p.title+'</b><br>'+p.description+'</div>').join('')||'No projects';
-  document.getElementById('adminBookings').innerHTML=bookings.map(b=>'<div class="card">'+b.course+' - '+b.email+' - '+b.status+' <button onclick="approveBooking(\''+b.id+'\')">Approve</button> <button onclick="rejectBooking(\''+b.id+'\')">Reject</button></div>').join('');
-  document.getElementById('statBookings').innerText=bookings.length; document.getElementById('statRev').innerText=bookings.reduce((s,b)=>s+(b.amount||0),0);
-}
-async function loadBookings(){
-  if(!currentUser) return; let q=supabaseClient.from('bookings').select('*').order('created_at',{ascending:false});
-  if(currentUser.email!==ADMIN_EMAIL) q=q.eq('user_id',currentUser.id);
-  const {data}=await q; bookings=data||[]; updateUI();
-}
-async function loadProjects(){
-  if(!currentUser) return; const {data}=await supabaseClient.from('projects').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}); projects=data||[]; updateUI();
-}
-function startLearning(){
-  if(!currentUser) return alert('Login first'); if(coinBal<=0) return alert('No coins! Top up or Learn Now Pay Later'); if(learning) return alert('Already learning');
-  learning=true; document.getElementById('learnStatus').innerText='▶️ Learning - 0.9 Coin / Hour';
-  learnInt=setInterval(async()=>{
-    learnSec++; charged=learnSec/3600*0.9; coinBal-=0.9/3600;
-    document.getElementById('timer').innerText=new Date(learnSec*1000).toISOString().substr(11,8);
-    document.getElementById('charged').innerText=charged.toFixed(3);
-    if(learnSec%10===0){ await saveProfile(); updateUI(); }
-    if(coinBal<=0){coinBal=0; pauseLearning(); alert('Coins finished! Top up.');}
-    updateUI();
-  },1000);
-}
-function pauseLearning(){learning=false; clearInterval(learnInt); document.getElementById('learnStatus').innerText='⏸️ Paused'; saveProfile();}
-function learnLater(){coinBal+=20; saveProfile(); updateUI(); alert('Approved! +20 Coins. Pay 10% salary after job.');}
-function enroll(){ if(!currentUser) return alert('Login first'); document.getElementById('enrollMsg').innerText='✅ Enrolled in '+document.getElementById('trCourse').value; }
-async function completeLesson(){ if(!profile) return alert('Login first'); profile.progress=Math.min(100,(profile.progress||0)+20); xpVal+=20; await saveProfile(); updateUI(); }
-async function doQuiz(){ if(document.getElementById('quizAns').value.includes('Data')){xpVal+=10; document.getElementById('quizMsg').innerText='✅ Correct +10 XP'; await saveProfile(); updateUI();} else document.getElementById('quizMsg').innerText='❌ Try again'; }
-function getCert(){ if(!profile) return alert('Login first'); if(profile.progress<100) return alert('Complete 100% first. You are at '+profile.progress+'%'); alert('🎓 Certificate Ready for '+profile.full_name); }
-function markAttendance(){xpVal+=20; document.getElementById('attMsg').innerText='✅ Attendance +20 XP'; saveProfile(); updateUI();}
-function joinLive(){alert('Joining Live: https://meet.google.com/deep-tech-live');}
-function askRobot(){let q=document.getElementById('robotInput').value; document.getElementById('robotBox').innerText='Barnabas AI: For "'+q+'", start with basics. You have '+coinBal.toFixed(1)+' coins = '+(coinBal/0.9).toFixed(1)+' hours left. Keep going!';}
-function buyCoinsPaystack(coins,amount){
-  if(!currentUser) return alert('Login first');
-  if(!PAYSTACK_KEY||PAYSTACK_KEY.includes('PASTE')) return alert('Add your Paystack Public Key at top to charge real money. Or pay to PalmPay 9122857147 Barnabas Paul');
-  let h=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser.email,amount:amount*100,currency:'NGN',callback:async function(res){coinBal+=coins; await saveProfile(); updateUI(); alert('✅ +'+coins+' Coins! Ref '+res.reference);}}); h.openIframe();
-}
-async function bookPaystack(){
-  if(!currentUser) return alert('Login first');
-  let parts=document.getElementById('bkCourse').value.split('|'); let course=parts[0], amt=parseInt(parts[1]);
-  let h=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser.email,amount:amt*100,currency:'NGN',callback:async function(res){
-    await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:course,booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:amt,payment_status:'paid - '+res.reference,status:'pending'});
-    document.getElementById('bookMsg').innerText='✅ Paid '+res.reference; loadBookings();
-  }}); h.openIframe();
-}
-async function bookManual(){
-  if(!currentUser) return alert('Login first');
-  let parts=document.getElementById('bkCourse').value.split('|');
-  await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:parts[0],booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:parseInt(parts[1]),payment_status:'pending_manual PalmPay 9122857147 Barnabas Paul',status:'pending'});
-  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi Deep Tech! I PAID to PalmPay 9122857147 Barnabas Paul\nName: '+(profile?profile.full_name:'')+'\nCourse: '+parts[0]+'\nAmount: ₦'+parts[1]),'_blank'); loadBookings();
-}
+async function changeAdminPass(){ let np=document.getElementById('newPass')?.value || document.getElementById('newPassAuth')?.value; if(document.getElementById('newPass')?.value) np=document.getElementById('newPass').value; if(document.getElementById('newPassAuth')?.value) np=document.getElementById('newPassAuth').value; if(!np||np.length<6) return alert('Password 6+'); if(!currentUser) return alert('Login first'); const {error}=await supabaseClient.auth.updateUser({password:np}); if(error) return alert(error.message); alert('✅ Password Changed!'); addHistory('Changed password','learning'); }
+async function saveProfile(){ if(!currentUser||!profile) return; await supabaseClient.from('profiles').update({coins:coinBal,xp:xpVal,progress:profile.progress}).eq('id',currentUser.id); }
+function updateUI(){ document.getElementById('topUser').innerText=profile?(profile.full_name+' ('+profile.email+')'):(currentUser?currentUser.email:'Not logged in'); document.getElementById('coinTop').innerText=coinBal.toFixed(1); document.getElementById('xpTop').innerText=xpVal; document.getElementById('streakHome').innerText=streak; document.getElementById('dailyStatus').innerText=lastDaily===new Date().toDateString()?'✅ Claimed':'Not claimed'; document.getElementById('coinHome').innerText=coinBal.toFixed(1); document.getElementById('coinWallet').innerText=coinBal.toFixed(1); document.getElementById('progText').innerText=(profile?profile.progress:0)+'%'; document.getElementById('progBar').style.width=(profile?profile.progress:0)+'%'; document.getElementById('myRefLink').innerText='https://deep-tech.pages.dev/?ref='+(profile?profile.id?.slice(0,6).toUpperCase():'USER123'); document.getElementById('myRefCount2').innerText=refs; document.getElementById('myRefEarned').innerText=refs*3; document.getElementById('bookingList').innerHTML=bookings.map(b=>'<div class="card">'+b.course+' - '+b.status+' - ₦'+b.amount+'</div>').join('')||'No bookings'; document.getElementById('projList').innerHTML=projects.map(p=>'<div class="card"><b>'+p.title+'</b><br>'+p.description+'</div>').join('')||'No projects'; document.getElementById('adminBookings').innerHTML=bookings.map(b=>'<div class="card">'+b.course+' - '+b.email+' - '+b.status+' <button onclick="approveBooking(\''+b.id+'\')">Approve</button> <button onclick="rejectBooking(\''+b.id+'\')">Reject</button></div>').join(''); document.getElementById('statBookings').innerText=bookings.length; document.getElementById('statRev').innerText=bookings.reduce((s,b)=>s+(b.amount||0),0); document.getElementById('proofList').innerHTML=proofs.map((p,i)=>'<div class="card">'+p.name+' - ₦'+p.amount+' - Txn '+(p.txnId||'')+' - '+p.status+' <button onclick="approveProof('+i+')">Approve</button> <button onclick="rejectProof('+i+')">Reject</button></div>').join('')||'No proofs'; document.getElementById('couponList').innerHTML=Object.entries(coupons).map(([k,v])=>'<span class="badge">'+k+' - '+v+'% OFF</span> ').join(''); document.getElementById('planProgress').innerHTML=plans.map(p=>'<div class="card">'+p.course+' - Paid ₦'+p.paid+' / ₦'+p.total+'</div>').join('')||'No plan yet'; }
+async function loadBookings(){ if(!currentUser) return; let q=supabaseClient.from('bookings').select('*').order('created_at',{ascending:false}); if(currentUser.email!==ADMIN_EMAIL) q=q.eq('user_id',currentUser.id); const {data}=await q; bookings=data||[]; updateUI(); }
+async function loadProjects(){ if(!currentUser) return; const {data}=await supabaseClient.from('projects').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}); projects=data||[]; updateUI(); }
+function startLearning(){ if(!currentUser) return alert('Login first'); if(coinBal<=0) return alert('No coins! Claim Daily Bonus'); if(learning) return alert('Already learning'); learning=true; document.getElementById('learnStatus').innerText='▶️ Learning'; addHistory('Started learning','learning'); learnInt=setInterval(async()=>{ learnSec++; coinBal-=0.9/3600; document.getElementById('timer').innerText=new Date(learnSec*1000).toISOString().substr(11,8); if(learnSec%10===0){ await saveProfile(); updateUI(); } if(coinBal<=0){coinBal=0; pauseLearning(); alert('Coins finished!');} updateUI(); },1000); }
+function pauseLearning(){learning=false; clearInterval(learnInt); document.getElementById('learnStatus').innerText='⏸️ Paused'; saveProfile(); addHistory('Paused learning - '+document.getElementById('timer').innerText,'learning');}
+function learnLater(){coinBal+=20; saveProfile(); updateUI(); alert('Approved! +20 Coins.'); addHistory('Learn Now Pay Later +20 Coins','payment');}
+function enroll(){ if(!currentUser) return alert('Login first'); document.getElementById('enrollMsg').innerText='✅ Enrolled in '+document.getElementById('trCourse').value; addHistory('Enrolled in '+document.getElementById('trCourse').value,'learning'); loadVideo(); }
+function loadVideo(){ let c=document.getElementById('trCourse').value; document.getElementById('videoBox').innerHTML='<iframe width="100%" height="200" src="'+videos[c]+'" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>'; }
+async function completeLesson(){ if(!profile) return alert('Login first'); profile.progress=Math.min(100,(profile.progress||0)+20); xpVal+=20; await saveProfile(); updateUI(); checkBadges(); addHistory('Completed lesson - Progress '+profile.progress+'%','learning'); if(profile.progress>=100) document.getElementById('certArea').classList.remove('hidden'); }
+function renderExam(){ document.getElementById('examBox').innerHTML=examQs.map((q,i)=>'<p><b>'+(i+1)+'. '+q.q+'</b><br><select id="eq'+i+'">'+q.o.map((o,j)=>'<option value="'+j+'">'+o+'</option>').join('')+'</select></p>').join(''); }
+function submitExam(){ let score=0; examQs.forEach((q,i)=>{ if(parseInt(document.getElementById('eq'+i).value)===q.a) score++; }); let pct=Math.round(score/examQs.length*100); document.getElementById('examMsg').innerText='Scored '+pct+'%'; addHistory('Exam scored '+pct+'%','learning'); if(pct>=70){ document.getElementById('certArea').classList.remove('hidden'); document.getElementById('certName').innerText=profile?profile.full_name:'Student'; document.getElementById('certCourse').innerText=document.getElementById('trCourse').value; document.getElementById('certScore').innerText=pct+'%'; document.getElementById('certDate').innerText=new Date().toDateString(); alert('🎓 PASSED!'); checkBadges(); } else alert('Need 70%'); }
+function downloadCert(){ html2pdf().from(document.getElementById('certDiv')).save('DeepTech-Certificate.pdf'); addHistory('Downloaded Certificate','learning'); }
+function submitAssignment(){ if(!currentUser) return alert('Login first'); document.getElementById('assignMsg').innerText='✅ Submitted! +10 XP'; xpVal+=10; saveProfile(); updateUI(); addHistory('Submitted Assignment','learning'); }
+function postAssignment(){ let t=document.getElementById('adminAssign').value; if(!t) return alert('Type assignment'); document.getElementById('assignText').innerText='Assignment: '+t; alert('✅ Posted!'); }
+function markAttendance(){xpVal+=20; document.getElementById('attMsg').innerText='✅ Attendance +20 XP'; saveProfile(); updateUI(); addHistory('Marked Attendance +20 XP','learning');}
+function joinLive(){show('shopchat'); joinLiveInside();}
+function applyCoupon(){ let c=document.getElementById('couponInput').value.trim().toUpperCase(); if(coupons[c]){discountPct=coupons[c]; document.getElementById('couponApplyMsg').innerText='✅ '+c+' '+discountPct+'% OFF';} else document.getElementById('couponApplyMsg').innerText='❌ Invalid'; }
+function createCoupon(){ let code=document.getElementById('couponCode').value.trim().toUpperCase(); let disc=parseInt(document.getElementById('couponDisc').value||'20'); if(!code) return alert('Enter code'); coupons[code]=disc; localStorage.setItem('deeptech_coupons',JSON.stringify(coupons)); document.getElementById('couponMsg').innerText='✅ Coupon '+code+' created!'; updateUI(); }
+function broadcast(){ let m=document.getElementById('broadcastMsg').value; if(!m) return alert('Type message'); notifMsg=m; localStorage.setItem('deeptech_notif',m); document.getElementById('notifBar').classList.remove('hidden'); document.getElementById('notifText').innerText=m; alert('📣 Sent!'); }
+function uploadProof(){ if(!currentUser) return alert('Login first'); let amt=document.getElementById('proofAmount').value||'0'; let txn=document.getElementById('proofTxnId').value||'No ID'; let name=profile?profile.full_name:'Student'; proofs.push({name:name,amount:amt,txnId:txn,status:'pending',email:currentUser.email}); localStorage.setItem('deeptech_proofs',JSON.stringify(proofs)); txns.push({type:'PalmPay Proof',amount:amt,status:'Pending',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_txns',JSON.stringify(txns)); document.getElementById('proofMsg').innerText='✅ Proof uploaded!'; updateUI(); addHistory('Uploaded PalmPay Proof ₦'+amt+' Txn '+txn,'payment'); window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi! I paid ₦'+amt+' to PalmPay 9122857147. Txn: '+txn),'_blank'); }
+function approveProof(i){ proofs[i].status='approved'; coinBal+=10; localStorage.setItem('deeptech_proofs',JSON.stringify(proofs)); saveProfile(); updateUI(); alert('Approved!'); }
+function rejectProof(i){ proofs[i].status='rejected'; localStorage.setItem('deeptech_proofs',JSON.stringify(proofs)); updateUI(); }
+function loadLeaderboard(){ let fake=[{name:profile?profile.full_name:'You',xp:xpVal},{name:'Chiamaka',xp:850},{name:'Musa',xp:720},{name:'Ada',xp:650}].sort((a,b)=>b.xp-a.xp); document.getElementById('leaderList').innerHTML=fake.map((u,i)=>'<div class="card">'+(i==0?'🥇':i==1?'🥈':i==2?'🥉':'#'+(i+1))+' <b>'+u.name+'</b> - '+u.xp+' XP</div>').join(''); }
+function postWin(){ let n=document.getElementById('winName').value||(profile?profile.full_name:'Student'); let t=document.getElementById('winText').value; if(!t) return alert('Write win'); wins.unshift({name:n,text:t,likes:0}); localStorage.setItem('deeptech_wins',JSON.stringify(wins)); renderWins(); document.getElementById('winText').value=''; xpVal+=10; saveProfile(); updateUI(); addHistory('Posted Win: '+t,'learning'); }
+function renderWins(){ document.getElementById('winsList').innerHTML=wins.map((w,i)=>'<div class="card"><b>'+w.name+'</b><p>'+w.text+'</p><button class="dark" onclick="likeWin('+i+')">❤️ '+w.likes+'</button></div>').join(''); }
+function likeWin(i){ wins[i].likes++; localStorage.setItem('deeptech_wins',JSON.stringify(wins)); renderWins(); }
+function drawAdminChart(){ let c=document.getElementById('adminChart').getContext('2d'); c.clearRect(0,0,300,120); c.fillStyle='#00d4ff'; [20,45,30,70,55,90,65].forEach((v,i)=>{c.fillRect(10+i*40,120-v,25,v);}); document.getElementById('adminChartText').innerText='Growing! Revenue ₦'+(bookings.reduce((s,b)=>s+(b.amount||0),0)||'250,000'); }
+function buyCoinsPaystack(coins,amount){ if(!currentUser) return alert('Login first'); let finalAmt=amount; if(discountPct>0) finalAmt=Math.round(amount*(100-discountPct)/100); if(!PAYSTACK_KEY||PAYSTACK_KEY.includes('PASTE')) return alert('Pay to PalmPay 9122857147. Discounted: ₦'+finalAmt); let h=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser.email,amount:finalAmt*100,currency:'NGN',callback:async function(res){coinBal+=coins; txns.push({type:'Paystack +'+coins,amount:finalAmt,status:'Paid',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_txns',JSON.stringify(txns)); await saveProfile(); updateUI(); checkBadges(); addHistory('Bought '+coins+' Coins via Paystack ₦'+finalAmt,'payment'); alert('✅ +'+coins+' Coins!');}}); h.openIframe(); }
+async function bookPaystack(){ if(!currentUser) return alert('Login first'); let parts=document.getElementById('bkCourse').value.split('|'); let course=parts[0], amt=parseInt(parts[1]); let coup=document.getElementById('bkCoupon').value.trim().toUpperCase(); if(coupons[coup]) amt=Math.round(amt*(100-coupons[coup])/100); let type=document.getElementById('planType').value; let payAmt=type=='plan3'?Math.round(amt/3):type=='plan2'?Math.round(amt/2):amt; let h=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser.email,amount:payAmt*100,currency:'NGN',callback:async function(res){ await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:course,booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:payAmt,payment_status:'paid - '+res.reference,status:'pending'}); if(type!=='full'){ plans.push({course:course,total:amt,paid:payAmt,status:'Part Paid'}); localStorage.setItem('deeptech_plans',JSON.stringify(plans)); } txns.push({type:'Booking '+course,amount:payAmt,status:'Paid',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_txns',JSON.stringify(txns)); document.getElementById('bookMsg').innerText='✅ Paid ₦'+payAmt; addHistory('Booked '+course+' Paid ₦'+payAmt,'booking'); loadBookings(); updateUI(); }}); h.openIframe(); }
+async function bookManual(){ if(!currentUser) return alert('Login first'); let parts=document.getElementById('bkCourse').value.split('|'); let amt=parseInt(parts[1]); let coup=document.getElementById('bkCoupon').value.trim().toUpperCase(); if(coupons[coup]) amt=Math.round(amt*(100-coupons[coup])/100); let type=document.getElementById('planType').value; let payAmt=type=='plan3'?Math.round(amt/3):type=='plan2'?Math.round(amt/2):amt; await supabaseClient.from('bookings').insert({user_id:currentUser.id,email:currentUser.email,course:parts[0],booking_date:document.getElementById('bkDate').value||new Date().toISOString().split('T')[0],booking_time:document.getElementById('bkTime').value||'10:00',amount:payAmt,payment_status:'pending_manual PalmPay 9122857147',status:'pending'}); if(type!=='full'){ plans.push({course:parts[0],total:amt,paid:payAmt,status:'Part Paid'}); localStorage.setItem('deeptech_plans',JSON.stringify(plans)); } txns.push({type:'Booking '+parts[0]+' PalmPay',amount:payAmt,status:'Pending',date:new Date().toLocaleString()}); localStorage.setItem('deeptech_txns',JSON.stringify(txns)); addHistory('Booked '+parts[0]+' via PalmPay ₦'+payAmt,'booking'); window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hi! I PAID ₦'+payAmt+' to PalmPay 9122857147 for '+parts[0]),'_blank'); loadBookings(); updateUI(); }
 async function approveBooking(id){await supabaseClient.from('bookings').update({status:'approved'}).eq('id',id); alert('Approved!'); loadBookings();}
 async function rejectBooking(id){await supabaseClient.from('bookings').update({status:'rejected'}).eq('id',id); loadBookings();}
-async function addProject(){ if(!currentUser) return alert('Login first'); await supabaseClient.from('projects').insert({user_id:currentUser.id,email:currentUser.email,title:document.getElementById('projName').value,description:document.getElementById('projDesc').value}); loadProjects(); }
-function createCoupon(){document.getElementById('couponMsg').innerText='✅ Coupon '+document.getElementById('couponCode').value+' created!';}
-function broadcast(){alert('📣 Broadcast sent: '+document.getElementById('broadcastMsg').value);}
-function runModel(){
-  let f=document.getElementById('csvFile').files[0]; if(!f) return alert('Upload CSV first');
-  let r=new FileReader(); r.onload=e=>{
-    let lines=e.target.result.trim().split('\n'); let vals=lines.slice(1).map(l=>parseFloat(l.split(',')[1]||l.split(',')[0])).filter(v=>!isNaN(v));
-    let avg=vals.reduce((a,b)=>a+b,0)/vals.length;
-    document.getElementById('modelOut').innerText='REAL: '+vals.length+' rows, Avg = '+avg.toFixed(2)+', Next Prediction = '+(avg*1.18).toFixed(2);
-    let c=document.getElementById('chart').getContext('2d'); c.clearRect(0,0,300,140); c.fillStyle='#00d4ff'; let max=Math.max(...vals); vals.slice(0,10).forEach((v,i)=>{c.fillRect(10+i*28,140-(v/max*120),20,v/max*120);});
-  }; r.readAsText(f);
-}
-let courses=["Data Analysis","Data Science","Machine Learning","Analytics Engineering","Web Development"];
-document.getElementById('courseGrid').innerHTML=courses.map(c=>'<div class="card"><b>'+c+'</b><p>0.9 Coin / Hour • AI Teacher • Certificate</p><button class="btn" onclick="show(\'training\')">Learn</button></div>').join('');
-checkUser(); updateUI();
+async function addProject(){ if(!currentUser) return alert('Login first'); await supabaseClient.from('projects').insert({user_id:currentUser.id,email:currentUser.email,title:document.getElementById('projName').value,description:document.getElementById('projDesc').value}); loadProjects(); addHistory('Added Project: '+document.getElementById('projName').value,'learning'); }
+function runModel(){ let f=document.getElementById('csvFile').files[0]; if(!f) return alert('Upload CSV'); let r=new FileReader(); r.onload=e=>{ let lines=e.target.result.trim().split('\n'); let vals=lines.slice(1).map(l=>parseFloat(l.split(',')[1]||l.split(',')[0])).filter(v=>!isNaN(v)); let avg=vals.reduce((a,b)=>a+b,0)/vals.length; document.getElementById('modelOut').innerText='REAL: '+vals.length+' rows, Avg='+avg.toFixed(2)+', Prediction='+(avg*1.18).toFixed(2); let c=document.getElementById('chart').getContext('2d'); c.clearRect(0,0,300,140); c.fillStyle='#00d4ff'; let max=Math.max(...vals); vals.slice(0,10).forEach((v,i)=>{c.fillRect(10+i*28,140-(v/max*120),20,v/max*120);}); }; r.readAsText(f); }
+document.getElementById('courseGrid').innerHTML=allCourses.map(c=>'<div class="card"><b>'+c.n+'</b><p>'+c.d+'</p><button class="btn" onclick="show(\'training\')">Learn</button></div>').join('');
+checkUser(); updateUI(); renderExam(); loadVideo(); renderWins(); renderChat(); renderStreakCal(); renderJobs(); calcPlan(); renderMedia(); renderHistory();
 </script>
 </body></html>
